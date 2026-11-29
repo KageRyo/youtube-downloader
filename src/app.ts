@@ -3,6 +3,7 @@ import path from "node:path";
 
 import { createDownloadRoutes } from "./routes/downloadRoutes";
 import { AppError } from "./utils/errors";
+import { sanitizeLogValue } from "./utils/logging";
 
 export function createApp() {
   const app = express();
@@ -14,11 +15,12 @@ export function createApp() {
   app.use("/api", (req: Request, res: Response, next: NextFunction) => {
     const startedAt = Date.now();
     const stamp = new Date().toISOString();
-    console.log(`[api ${stamp}] ${req.method} ${req.path} started`);
+    const request = `${sanitizeLogValue(req.method)} ${sanitizeLogValue(req.path)}`;
+    console.log(`[api ${stamp}] ${request} started`);
 
     res.on("finish", () => {
       const durationMs = Date.now() - startedAt;
-      console.log(`[api ${stamp}] ${req.method} ${req.path} -> ${res.statusCode} (${durationMs}ms)`);
+      console.log(`[api ${stamp}] ${request} -> ${res.statusCode} (${durationMs}ms)`);
     });
 
     next();
