@@ -1,6 +1,6 @@
 # YouTube Downloader
 
-Current release: **[v1.2.3](https://github.com/KageRyo/youtube-downloader/releases/tag/v1.2.3)**
+Current release: **[v1.2.4](https://github.com/KageRyo/youtube-downloader/releases/tag/v1.2.4)**
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.x-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Node.js](https://img.shields.io/badge/Node.js-22%2B-3C873A?logo=node.js&logoColor=white)](https://nodejs.org/)
