@@ -23,6 +23,8 @@ This project uses a browser UI plus a Node.js backend that calls `yt-dlp` (with 
 - Optional `cookies.txt` upload for videos that require authenticated access
 - Completed files remain available until TTL; cancelled/failed work is cleaned after termination
 
+<img src="docs/images/batch-download.png" width="520" alt="Download form with two sample videos previewed, and a batch of four items: one completed, one failed, one downloading and one pending">
+
 ## Tech Stack
 
 - Runtime: Node.js + TypeScript
@@ -349,6 +351,9 @@ forced termination can interrupt work. Each container has its own temporary
 storage; jobs cannot move between instances.
 
 ## Security and Access
+
+Report vulnerabilities privately, not in a public issue. See the
+[security policy](SECURITY.md), which also covers safe deployment.
 
 - This project does not include any bypass mechanism for restricted content.
 - For private/member/age-restricted videos, you must use a valid account with legitimate access.
