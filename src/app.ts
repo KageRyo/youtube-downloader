@@ -1,6 +1,7 @@
 import express, { NextFunction, Request, Response } from "express";
 import path from "node:path";
 
+import { requireSameOrigin } from "./middleware/sameOrigin";
 import { createDownloadRoutes } from "./routes/downloadRoutes";
 import { AppError } from "./utils/errors";
 import { sanitizeLogValue } from "./utils/logging";
@@ -26,7 +27,7 @@ export function createApp() {
     next();
   });
 
-  app.use("/api", createDownloadRoutes());
+  app.use("/api", requireSameOrigin, createDownloadRoutes());
 
   app.use((error: unknown, _req: Request, res: Response, _next: NextFunction) => {
     if (error instanceof AppError) {
