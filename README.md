@@ -18,7 +18,7 @@ This project uses a browser UI plus a Node.js backend that calls `yt-dlp` (with 
 - Batch downloads with per-item status, cancellation and failed-item retry
 - Restore active tasks after reloading the same browser tab
 - Docker Compose deployment with bounded resources and localhost defaults
-- Clean custom web frontend (no UI framework dependency)
+- Custom web frontend with no UI framework
 - No database required
 - Optional `cookies.txt` upload for videos that require authenticated access
 - Completed files remain available until TTL; cancelled/failed work is cleaned after termination
@@ -326,8 +326,8 @@ by `package-lock.json`, and official yt-dlp `2026.08.19` by SHA-256 (including i
 matching EJS solver). FFmpeg, ffprobe and Python come from the dated Debian
 snapshot in `Dockerfile`. Refresh the digest, snapshot and yt-dlp version/hash
 together as needed for security fixes and YouTube compatibility, then rebuild
-and rerun the smoke check. These pins make inputs traceable; they do not promise
-bit-for-bit identical image output across architectures or build tools.
+and rerun the smoke check. These pins make inputs traceable. The built image
+can still differ between architectures and build tools.
 
 The npm overrides keep Archiver 7's existing ZIP API while selecting patched
 `glob` and `minimatch` versions for CVE-2026-118773 and CVE-2026-118764.
@@ -376,8 +376,8 @@ private and protect the API when exposing the service.
 Start with `npm run build && npm run doctor`. It exits nonzero for missing tools,
 unsupported Node.js, obsolete yt-dlp flags or unwritable/insufficient temporary
 storage. It uses the same local-pair/PATH resolution as downloads and makes no
-requests to YouTube. A successful check does not prove current account access
-or challenge compatibility.
+requests to YouTube. It does not test account access or YouTube
+challenges.
 
 - **Node.js below 22:** switch to 22 or 24, then rerun `npm ci --ignore-scripts`.
 - **yt-dlp missing or flags unrecognized:** update the actual binary reported by
