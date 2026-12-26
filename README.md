@@ -352,6 +352,11 @@ storage; jobs cannot move between instances.
 
 ## Security and Access
 
+The API accepts submissions, previews and cancellations only from its own page.
+Requests sent by other websites get a 403 response. Command-line clients, which
+send no `Origin` header, still work. If you use a reverse proxy without HTTPS,
+keep the original `Host` header so the page is recognized.
+
 Report vulnerabilities privately, not in a public issue. See the
 [security policy](SECURITY.md), which also covers safe deployment.
 
