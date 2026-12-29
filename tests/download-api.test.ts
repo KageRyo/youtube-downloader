@@ -126,6 +126,21 @@ describe("download api", () => {
     await fs.rm(tmpDir, { recursive: true, force: true });
   });
 
+  it("streams completed files from a temporary root inside a hidden directory", async () => {
+    const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "ytdl-hidden-test-"));
+    const hiddenDir = path.join(tmpDir, ".cache", "job");
+    const filePath = path.join(hiddenDir, "sample.mp3");
+    await fs.mkdir(hiddenDir, { recursive: true });
+    await fs.writeFile(filePath, "binary-data");
+    mocks.getDownloadJobFile.mockResolvedValue({ filePath, downloadName: "sample.mp3" });
+    mocks.getDownloadJobItemFile.mockReturnValue({ filePath, downloadName: "sample.mp3" });
+
+    await request(app).get("/api/download/job-file/file").expect(200);
+    await request(app).get("/api/download/job-file/items/item-1/file").expect(200);
+
+    await fs.rm(tmpDir, { recursive: true, force: true });
+  });
+
   it("cancels active job", async () => {
     mocks.cancelDownloadJob.mockResolvedValue(undefined);
 
