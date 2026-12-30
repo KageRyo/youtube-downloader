@@ -116,14 +116,20 @@ export function getJobStatusHandler(req: Request, res: Response, next: NextFunct
   }
 }
 
+function sendJobFile(res: Response, jobFile: { filePath: string; downloadName: string }, next: NextFunction): void {
+  // The path comes from the job, not the request. Express rejects paths with a
+  // dot directory by default, which would break a temp root such as ~/.cache.
+  res.download(jobFile.filePath, jobFile.downloadName, { dotfiles: "allow" }, (error) => {
+    if (error && !res.headersSent) {
+      next(new AppError("File transfer failed. Please try again.", 500));
+    }
+  });
+}
+
 export async function getJobFileHandler(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
     const jobFile = await getDownloadJobFile(getJobIdParam(req.params.jobId));
-    res.download(jobFile.filePath, jobFile.downloadName, (error) => {
-      if (error && !res.headersSent) {
-        next(new AppError("File transfer failed. Please try again.", 500));
-      }
-    });
+    sendJobFile(res, jobFile, next);
   } catch (error) {
     next(error);
   }
@@ -132,11 +138,7 @@ export async function getJobFileHandler(req: Request, res: Response, next: NextF
 export function getJobItemFileHandler(req: Request, res: Response, next: NextFunction): void {
   try {
     const jobFile = getDownloadJobItemFile(getJobIdParam(req.params.jobId), getJobIdParam(req.params.itemId));
-    res.download(jobFile.filePath, jobFile.downloadName, (error) => {
-      if (error && !res.headersSent) {
-        next(new AppError("File transfer failed. Please try again.", 500));
-      }
-    });
+    sendJobFile(res, jobFile, next);
   } catch (error) {
     next(error);
   }
